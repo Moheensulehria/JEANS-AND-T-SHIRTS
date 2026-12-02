@@ -1,0 +1,6 @@
+{
+  "name": "FBM Denim Atelier",
+  "description": "Responsive denim, jeans, heavyweight tees, and apparel e-commerce storefront with variant inventory, Pakistan COD/digital payments, order tracking, and full admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,336 @@
+FBM
+DENIM ATELIER
+E-COMMERCE WEBSITE
+SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+Complete functional, technical, design, commerce and administration requirements
+Version 1.0  |  29 November 2026
+Prepared as a development handover document
+
+ Document Control
+Field	Details
+Project / Brand Name	FBM Denim Atelier
+Project Type	Responsive fashion and apparel e-commerce website
+Primary Product Range	Jeans, trousers, T-shirts, shirts, tops, hoodies, jackets and accessories
+Primary Market	Pakistan initially; architecture should support international expansion
+Document Version	1.0
+Document Status	Initial development requirements baseline
+
+1. Executive Summary
+FBM Denim Atelier requires a premium, modern and conversion-focused e-commerce website for selling fashion and apparel online. The platform must allow customers to discover collections, inspect product details, choose sizes and colours, place orders, pay through supported methods and track fulfilment. A secure administration portal must allow authorised staff to manage the complete store without developer assistance for routine operations.
+The solution must be a real, database-driven commerce system—not a static catalogue or visual prototype. Product variants, inventory, orders, payments, customer accounts, promotions and content must be connected to a secure backend.
+2. Project Goals and Success Criteria
+•	Establish FBM Denim Atelier as a consistent, premium online fashion brand.
+•	Present products through high-quality photography, clear descriptions, accurate sizing and transparent pricing.
+•	Provide a fast, simple shopping and checkout experience on mobile and desktop.
+•	Enable independent store management through a secure admin dashboard.
+•	Maintain accurate stock by product variant (for example, size 32 / blue).
+•	Support Pakistan-focused delivery and payment workflows, with room for future expansion.
+•	Provide measurable performance through sales, conversion, inventory and customer reports.
+3. Scope
+3.1 In Scope
+•	Customer storefront, product catalogue, search, filters, product pages and shopping cart.
+•	Checkout, order placement, payment-method selection and order confirmation.
+•	Customer registration, login, profile, addresses, order history and wishlist.
+•	Admin dashboard for catalogue, variants, stock, orders, customers, promotions, content and reports.
+•	Shipping configuration, tax/fee settings where applicable, coupons, reviews and notifications.
+•	SEO, analytics integration, security, backups, testing and deployment.
+3.2 Out of Scope Unless Separately Approved
+•	Native iOS or Android applications.
+•	A custom courier fleet or logistics tracking network.
+•	AI-based personal styling, virtual try-on or size prediction.
+•	Wholesale/B2B purchasing and multi-vendor marketplace functionality.
+•	ERP/accounting integrations beyond agreed exports or APIs.
+4. Product Catalogue and Categories
+The catalogue must support multiple apparel categories and allow administrators to add, rename, reorder, publish or deactivate categories.
+Main Category	Example Subcategories / Product Types
+Denim & Jeans	Slim fit, skinny, straight fit, relaxed fit, regular fit, baggy, wide leg, bootcut, cargo, ripped, distressed
+T-Shirts	Basic, oversized, graphic, printed, polo, plain, long-sleeve
+Shirts	Casual, formal, denim, oversized, checked, printed
+Trousers & Pants	Chinos, cargo pants, joggers, formal trousers, casual pants
+Hoodies & Sweatshirts	Pullover hoodies, zip hoodies, sweatshirts
+Jackets & Outerwear	Denim jackets, casual jackets, coats, overshirts
+Tops & Other Apparel	Polos, tops, seasonal collections and other approved apparel
+Accessories	Belts, caps, bags and other accessories, if sold
+
+5. User Roles and Permissions
+Role	Permissions
+Guest Visitor	Browse products, search, filter, view product details and use permitted guest checkout.
+Registered Customer	All guest functions plus profile, saved addresses, wishlist, order history and review submission.
+Store Admin	Full store configuration, users, products, stock, orders, promotions, content and reports.
+Store Manager	Manage catalogue, inventory, orders and customer support; no access to sensitive system settings unless granted.
+Content/Product Editor	Manage product information, imagery, categories, banners and editorial content.
+Order Staff	View and process assigned orders, update fulfilment statuses and print invoices.
+
+Role-based access control is mandatory. Each staff account must receive only the permissions required for its duties. Admin actions should be recorded in an audit log.
+6. Customer-Facing Website Requirements
+6.1 Required Pages
+Page	Required Content / Functionality
+Home	Brand hero section, campaign banners, featured collections, new arrivals, best sellers, promotional blocks and brand story.
+Shop / All Products	Complete catalogue, pagination or progressive loading, sorting and filters.
+Category / Collection	Products grouped by category, collection, season, fit or campaign.
+Product Details	Gallery, product title, SKU, price, sale price, sizes, colours, stock, description, care details, size guide and add-to-cart.
+Search Results	Relevant product matches, filters, sorting and helpful no-result state.
+Wishlist	Saved products for signed-in customers; persistence across sessions.
+Cart	Selected products and variants, quantity editing, remove item, subtotal, discount and delivery estimate.
+Checkout	Contact, delivery address, shipping method, payment method, order review and confirmation.
+About the Brand	FBM Denim Atelier story, brand values and product positioning.
+Contact	Contact form, customer support details and approved social links.
+FAQ	Sizing, delivery, payments, exchanges, returns, cancellations and care guidance.
+Track Order	Order lookup for authenticated users or secure guest order tracking.
+Policies	Shipping, returns/exchanges, privacy, terms and conditions.
+
+6.2 Navigation and Discovery
+•	Header navigation must provide clear access to Shop, Jeans, T-Shirts, other categories, New Arrivals, Sale and customer account/cart.
+•	Search must support product name, SKU, category and relevant keywords.
+•	Filters must include category, size, colour, fit, price range, availability and collection where applicable.
+•	Sorting must include newest, featured, popularity and price low-to-high / high-to-low.
+•	Show active filters and provide a clear-all option.
+•	Provide breadcrumbs on category and product pages.
+6.3 Product Detail and Variant Selection
+•	Every product must support one or more images, with optional video.
+•	Display product name, SKU, price, discounted price, discount amount/percentage and availability.
+•	Customer must select a valid size and colour before adding a variant-based product to cart.
+•	Only in-stock variants should be selectable, unless backorders are explicitly enabled by an administrator.
+•	Show a size guide appropriate to the product category; measurements and units must be configurable.
+•	Display material/fabric, fit, wash/finish, care instructions, model information and other product attributes where supplied.
+•	Support image zoom, thumbnails and a mobile-friendly gallery.
+•	Show related products and recently viewed products where practical.
+7. Product and Inventory Management
+7.1 Product Data Fields
+Field	Requirement
+Product identity	Product name, unique product ID, SKU, slug and optional barcode.
+Classification	Category, subcategory, collection, tags, gender/department and season.
+Description	Short description, full description, features, fabric/material and care instructions.
+Pricing	Cost price (admin-only, optional), regular price, sale price, currency and scheduled sale dates.
+Media	Main image, gallery images, alt text and optional product video.
+Variants	Size, colour, fit or other options; each sellable combination has its own SKU and stock.
+Inventory	Available quantity, low-stock threshold, stock status and stock movement history.
+Publishing	Draft, published, scheduled or archived status; featured and best-seller flags.
+
+7.2 Variant and Stock Rules
+•	A product may have multiple sizes and colours; stock must be maintained separately for each sellable variant.
+•	Example: Blue Jeans / Size 32 and Blue Jeans / Size 34 are separate inventory records.
+•	Cart and checkout must validate stock again before order confirmation.
+•	Stock must be reduced or reserved according to the approved order/payment workflow and restored for cancelled or failed orders as appropriate.
+•	Prevent overselling through atomic stock updates or equivalent transaction-safe logic.
+•	Record stock adjustments with quantity, reason, timestamp and staff member.
+•	Provide low-stock and out-of-stock alerts in the admin dashboard.
+8. Cart, Checkout and Orders
+8.1 Shopping Cart
+•	Add, remove and update cart items and quantities.
+•	Preserve selected product variant (size/colour) in each cart line.
+•	Revalidate price, promotion eligibility and stock at checkout.
+•	Calculate subtotal, discounts, shipping charges and final total transparently.
+•	Support guest cart and merge it with the customer cart after login where feasible.
+8.2 Checkout Information
+•	Customer name, mobile number and email (email optional only if the business approves).
+•	Delivery city, area, complete address and optional delivery instructions.
+•	Shipping method and delivery charge shown before order submission.
+•	Payment method and required payment confirmation/reference where relevant.
+•	Final order summary including products, variants, quantities, discounts, shipping and total.
+•	Explicit confirmation of applicable terms and store policies.
+8.3 Order Status Workflow
+Status	Meaning
+Pending	Order received and awaiting review or payment confirmation.
+Confirmed	Order accepted by the store.
+Processing	Items are being picked and packed.
+Shipped	Order handed to the courier; tracking details may be recorded.
+Delivered	Customer delivery is confirmed.
+Cancelled	Order cancelled with reason recorded.
+Return Requested	Customer has submitted a return request.
+Returned / Refunded	Return or refund process has been completed, where applicable.
+
+The system must maintain an order timeline, status-change history, staff attribution and customer notifications. Administrators must be able to add courier name, tracking number and shipment notes.
+9. Payments and Pakistan Operations
+•	Cash on Delivery (COD) should be supported as a configurable payment method.
+•	Bank transfer may be supported with payment instructions and manual verification.
+•	JazzCash and Easypaisa may be integrated through an approved merchant/business gateway where available.
+•	Debit/credit card payments must use a reputable payment gateway; the website must not store raw card numbers or CVV.
+•	Payment options must be configurable by region, order amount and store policy.
+•	Record payment status separately from order fulfilment status: unpaid, pending, paid, failed, partially refunded or refunded.
+•	For manual payments, provide a secure admin verification workflow and reference/receipt field.
+•	Display currency clearly; default currency should be PKR, with multi-currency support considered for future expansion.
+10. Shipping, Delivery, Returns and Exchanges
+•	Admin can configure delivery charges by city, region, order value or shipping method.
+•	Support free-shipping thresholds and promotional shipping rules.
+•	Allow staff to record courier service, tracking ID, dispatch date and delivery status.
+•	Provide clear estimated delivery information without promising unverified delivery dates.
+•	Define return/exchange eligibility, time window, condition requirements and excluded items in the store policy.
+•	Allow customers to submit a return/exchange request with order item, reason and optional images.
+•	Admin can approve, reject or mark requests as received and resolved.
+•	Maintain an auditable refund/exchange record; payment refunds must follow the payment provider's process.
+11. Customer Accounts and Engagement
+•	Registration and login using email or mobile number, subject to selected authentication provider.
+•	Secure password reset and account recovery.
+•	Customer profile and multiple saved delivery addresses.
+•	Order history, order detail and tracking access.
+•	Wishlist and recently viewed products.
+•	Product ratings and reviews, with moderation and verified-purchase indicators where feasible.
+•	Marketing opt-in must be explicit and separate from transactional order messages.
+•	Customer support form and optional WhatsApp contact link.
+12. Promotions and Marketing
+•	Create coupon codes with percentage or fixed discounts.
+•	Configure start/end dates, usage limits, minimum order value, eligible products/categories and customer eligibility.
+•	Support sale prices, campaign banners, featured collections and limited-time offers.
+•	Prevent incompatible discounts from stacking unless explicitly configured.
+•	Support abandoned-cart reminders only where customer consent and applicable messaging rules permit.
+•	Integrate approved analytics and advertising pixels with appropriate privacy notice/consent.
+13. Admin Dashboard Requirements
+13.1 Dashboard Overview
+•	Sales today, this week, this month and custom date ranges.
+•	Total orders, pending orders, fulfilled orders and cancellations.
+•	Gross sales, discounts, shipping, refunds and net sales with clear definitions.
+•	Top-selling products and categories.
+•	Low-stock and out-of-stock variants.
+•	New customers and repeat-customer indicators.
+•	Recent orders and actionable alerts.
+13.2 Admin Modules
+Module	Capabilities
+Products	Create, edit, duplicate, archive, publish, bulk update and import/export products.
+Categories & Collections	Manage hierarchy, images, descriptions, sorting and visibility.
+Variants & Inventory	Manage size/colour variants, SKU, stock, adjustments and alerts.
+Orders	Search, filter, view, confirm, process, cancel, fulfil, print invoice and export.
+Customers	View customer profile, addresses, order history and support notes; restrict sensitive access.
+Promotions	Create and manage coupons, sales, banners and campaign rules.
+Reviews	Approve, reject, hide and respond to product reviews.
+Content / CMS	Edit homepage sections, banners, About, FAQ, policies and contact information.
+Shipping & Payments	Configure delivery zones, charges, methods and payment instructions.
+Reports	Sales, products, stock, customers, returns, discounts and order exports.
+Staff & Roles	Create staff accounts, assign permissions, deactivate access and review audit logs.
+Settings	Store identity, logo, contact details, currency, tax/fee settings, SEO defaults and integrations.
+
+14. Brand, UI/UX and Visual Design
+The visual identity should communicate premium denim craftsmanship and contemporary fashion. The interface must be distinctive, polished and easy to use rather than looking like a generic template.
+•	Brand name must appear consistently as “FBM Denim Atelier”.
+•	Use a refined fashion-led design system with strong typography, generous spacing and high-quality imagery.
+•	Recommended visual direction: deep indigo/denim blue, off-white, charcoal and restrained metallic/gold accents. Final palette to be approved by the brand owner.
+•	Use consistent buttons, forms, cards, badges, navigation, modals and notification patterns.
+•	Use subtle motion for page transitions, product cards, menus and feedback; avoid distracting or excessive animation.
+•	Provide accessible contrast, visible keyboard focus, readable text and clear error messages.
+•	Use responsive layouts for mobile, tablet, laptop and large desktop.
+•	Product photography must use consistent backgrounds, framing and image ratios wherever possible.
+•	Do not use placeholder product content in the production release; use approved brand assets and actual product data.
+15. Technical Architecture (Recommended)
+Layer	Recommended Option	Notes
+Frontend	Next.js / React with TypeScript	SEO-friendly pages, responsive UI and reusable components.
+Styling	Tailwind CSS or equivalent design system	Consistent responsive components and design tokens.
+Backend	Node.js with NestJS/Express, or an equivalent maintained framework	Secure APIs, business rules and integrations.
+Database	PostgreSQL	Relational data for products, variants, stock, customers and orders.
+ORM / Data Access	Prisma or equivalent	Migrations, schema management and typed data access.
+Image Storage	Cloudinary or S3-compatible object storage	Optimised product images and media delivery.
+Authentication	Secure session-based authentication or trusted identity provider	Role-based access for customers and staff.
+Hosting	Managed cloud hosting suitable for the chosen stack	Separate staging and production environments.
+Monitoring	Error tracking, uptime monitoring and structured logs	Alert on failures and operational issues.
+
+The final stack may be adjusted by the development team, but the solution must retain the required security, maintainability, performance and functionality. Secrets and API keys must be stored in environment variables or a managed secret store—not committed to source control.
+16. Core Data Model
+Entity / Table	Key Data
+users	ID, name, email/mobile, password hash or identity reference, role, status, timestamps
+customer_addresses	User ID, recipient, phone, city, area, address, default flag
+products	ID, name, slug, SKU, description, category, status, pricing, SEO fields
+categories	ID, parent ID, name, slug, image, description, sort order, status
+product_variants	ID, product ID, SKU, size, colour, attributes, price override, active status
+product_images	ID, product ID, image URL, alt text, sort order, media type
+inventory	Variant ID, available quantity, reserved quantity, threshold, updated timestamp
+stock_movements	ID, variant ID, quantity change, reason, staff ID, timestamp
+carts / cart_items	Cart ID, user/session reference, variant ID, quantity
+orders	ID, order number, customer, address snapshot, status, totals, payment and shipping data
+order_items	Order ID, product/variant snapshot, SKU, size, colour, unit price, quantity
+payments	Order ID, provider, method, amount, status, reference and timestamps
+coupons	Code, discount type/value, eligibility, limits, dates and status
+reviews	Product ID, customer ID, rating, text, moderation status
+returns	Order item, reason, request status, decision, resolution and timestamps
+banners / content_pages	Content, media, links, placement, schedule and publication status
+audit_logs	Staff/user, action, target, timestamp and relevant metadata
+
+The database must use unique identifiers, appropriate foreign keys, indexes and transaction-safe operations. Order item and address snapshots must preserve what the customer purchased and where it was to be delivered, even if the catalogue or address is later changed.
+17. API and Integration Requirements
+•	Provide documented APIs for products, categories, search, cart, checkout, orders, customer accounts, reviews and admin operations.
+•	Validate all request data on the server; never trust client-submitted prices, discounts or stock quantities.
+•	Protect admin endpoints with authentication and role/permission checks.
+•	Use payment provider webhooks with signature verification and idempotent event handling.
+•	Use courier APIs only when the chosen courier provides approved access; otherwise allow manual tracking updates.
+•	Provide integration configuration, error logging and retry handling for external services.
+•	Publish API documentation for the development and maintenance team.
+18. Non-Functional Requirements
+Area	Requirement
+Performance	Target fast loading on typical mobile connections; optimise images, caching, scripts and database queries.
+Responsive Design	All key customer and admin workflows must work on supported mobile, tablet and desktop sizes.
+Availability	Use reliable hosting, monitoring and documented recovery procedures; define an agreed uptime target before launch.
+Scalability	Architecture should support growth in products, variants, customers, traffic and order volume.
+Security	HTTPS, secure authentication, least privilege, input validation, rate limiting and protection against common web attacks.
+Accessibility	Aim for WCAG 2.2 AA practices: semantic structure, keyboard access, labels, contrast and useful alt text.
+Maintainability	Modular code, documented setup, environment configuration, database migrations and automated tests.
+Compatibility	Test current major versions of Chrome, Edge, Firefox and Safari, plus common Android and iOS browsers.
+Reliability	Prevent duplicate orders and inconsistent inventory; use transactions and idempotency where appropriate.
+Privacy	Collect only necessary customer data, explain its use and provide a process for customer data requests.
+
+19. SEO, Analytics and Discoverability
+•	Unique page titles, meta descriptions, canonical URLs and clean readable slugs.
+•	Product structured data where valid, including price, availability and ratings when supported by real data.
+•	XML sitemap, robots.txt, social sharing metadata and image alt text.
+•	Optimised category and product copy; avoid duplicate or automatically generated thin pages.
+•	Configure Google Analytics 4 or an approved analytics platform and track product views, add-to-cart, checkout and purchase events.
+•	Track campaign performance using approved UTM conventions.
+•	Provide editable SEO fields for products, categories and content pages.
+20. Security, Privacy and Backup
+•	Enforce HTTPS across the complete site and admin portal.
+•	Hash passwords using a modern password-hashing algorithm; never store plaintext passwords.
+•	Use secure, HttpOnly and appropriate SameSite cookies for sessions.
+•	Apply CSRF protection where relevant, output encoding, server-side validation and parameterised database access.
+•	Rate-limit login, password reset, checkout and other abuse-prone endpoints.
+•	Use least-privilege staff permissions and multi-factor authentication for administrators where supported.
+•	Keep secrets out of client-side bundles and source control.
+•	Maintain backups of database and critical configuration; test restoration before launch and periodically thereafter.
+•	Define data retention, privacy notice, consent and access procedures appropriate to the operating jurisdiction.
+•	Log security-relevant events without unnecessarily recording passwords, payment secrets or sensitive personal data.
+21. Testing and Acceptance Criteria
+•	A visitor can browse categories, search and filter products successfully.
+•	A customer can select a valid size/colour, add the correct variant to cart and complete checkout.
+•	The final price is calculated on the server and matches the approved price and promotion rules.
+•	Out-of-stock variants cannot be purchased unless an authorised backorder rule is active.
+•	Successful order placement creates one order only, with correct item, address, payment and total snapshots.
+•	Inventory changes correctly through order, cancellation and return workflows.
+•	Admin users can create, update, publish and archive products and manage each variant's stock.
+•	Staff permissions prevent unauthorised access to restricted admin features.
+•	Order status changes are recorded and customer notifications are sent through configured channels.
+•	All key pages and workflows pass responsive, browser, accessibility, security and performance checks.
+•	Policies, contact information, payment instructions and delivery rules are approved and visible before launch.
+22. Deployment and Handover Deliverables
+1.	Complete responsive customer-facing website for FBM Denim Atelier.
+2.	Secure admin dashboard with role-based permissions.
+3.	Backend application, database schema and migration files.
+4.	Source code repository with setup and deployment instructions.
+5.	Environment variable template with no live secrets included.
+6.	API documentation and integration configuration notes.
+7.	Test report covering core workflows and known limitations.
+8.	Production deployment, domain and SSL configuration.
+9.	Database backup and restore procedure.
+10.	Admin user guide covering products, variants, stock, orders, promotions and content.
+11.	Training/handover session and agreed post-launch bug-fix period.
+23. Suggested Development Milestones
+Milestone	Work	Exit Condition
+1. Discovery & Brand Assets	Confirm categories, policies, brand identity, product data and shipping/payment choices.	Approved scope and design direction.
+2. UX/UI Design	Create responsive wireframes and high-fidelity designs for storefront and admin.	Design approval.
+3. Catalogue & Storefront	Build categories, product listing, search, filters and product details.	Catalogue workflows pass testing.
+4. Commerce Backend	Build accounts, cart, checkout, orders, variants and inventory.	End-to-end test order succeeds.
+5. Admin & Operations	Build admin dashboard, order processing, CMS, reports and staff roles.	Staff can operate the store.
+6. Integrations & QA	Configure payment/shipping integrations, SEO, analytics, security and browser tests.	Acceptance checklist passes.
+7. Launch & Handover	Deploy, configure domain/SSL, backups, monitoring and training.	Owner accepts production handover.
+
+24. Decisions Required from Brand Owner
+The following business decisions must be confirmed before final implementation. The developer must not invent policies, prices, payment credentials or brand assets.
+•	Final logo, brand colours, typography and approved visual references.
+•	Exact product categories, target audience and whether products are unisex, men’s, women’s or mixed.
+•	Product photography, descriptions, size charts, fabric details and SKU convention.
+•	Initial stock quantities by size and colour.
+•	Selling currency, pricing rules, discount policy and applicable taxes/fees.
+•	Delivery cities/regions, courier partner, delivery charges and expected delivery policy.
+•	Return, exchange, cancellation and refund policy.
+•	Payment methods and merchant accounts/gateway credentials.
+•	Customer support phone, email, WhatsApp and social media links.
+•	Domain name, hosting ownership and authorised administrator accounts.
+•	Whether guest checkout, international shipping and multiple languages are required at launch.
+25. Final Product Vision
+The final FBM Denim Atelier website should feel like a premium fashion label with the convenience and reliability of a modern online store. Customers should be able to discover and purchase apparel with confidence, while the business owner should be able to control products, variants, stock, orders, promotions and website content from one secure dashboard. The delivered product must be fully functional, tested, documented and ready for real customers.
+END OF REQUIREMENTS DOCUMENT
