@@ -1207,9 +1207,23 @@
         '<div><label class="form-label">Bank Transfer Instructions</label><input id="set-bank" class="input" value="' + esc(s.bank_transfer_instructions) + '"></div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><button type="submit" class="btn-primary btn-sm">Save Settings</button><button type="button" class="btn-secondary btn-sm" style="color:var(--danger)" data-action="reset-demo">Reset Demo Store Data</button></div>' +
       '</form>' +
-      '<div class="panel-card"><strong style="font-size:14px">Audit Log</strong><div style="max-height:220px;overflow-y:auto;margin-top:8px">' +
+      (u.role === 'admin' ? '<div class="grid-2" style="margin-bottom:1.5rem">' +
+        '<div class="panel-card"><strong style="font-size:15px">Admins &amp; Staff Accounts</strong>' +
+          '<form id="add-staff-form" class="grid-2" style="margin:12px 0">' +
+            '<input id="st-name" required class="input" placeholder="Staff Name">' +
+            '<input id="st-email" required type="email" class="input" placeholder="Email Address">' +
+            '<input id="st-pw" required type="password" minlength="6" class="input" placeholder="Password (6+ chars)">' +
+            '<select id="st-role" class="select"><option value="admin">Store Admin (Full Access)</option><option value="manager">Store Manager</option><option value="editor">Content / Product Editor</option><option value="order_staff">Order Staff</option></select>' +
+            '<button type="submit" class="btn-primary btn-sm" style="grid-column:span 2">Add Admin / Staff Account</button>' +
+          '</form>' +
+          db.users.filter((usr) => usr.role !== 'customer').map((usr) => '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f4f2ee;font-size:12px"><div><strong>' + esc(usr.name) + '</strong> <span style="color:var(--ink-muted)">(' + esc(usr.role) + ')</span><div class="font-mono" style="color:var(--ink-subtle)">' + esc(usr.email) + ' · ' + esc(usr.status) + '</div></div>' + (usr.id === u.id ? '<span class="font-mono" style="color:var(--indigo)">You</span>' : '<div style="display:flex;gap:8px"><button type="button" style="text-decoration:underline" data-action="toggle-staff" data-id="' + usr.id + '">' + (usr.status === 'active' ? 'Deactivate' : 'Activate') + '</button><button type="button" style="color:var(--danger)" data-action="del-staff" data-id="' + usr.id + '">Remove</button></div>') + '</div>').join('') +
+        '</div>' +
+        '<div class="panel-card"><strong style="font-size:14px">Audit Log</strong><div style="max-height:240px;overflow-y:auto;margin-top:8px">' +
+          db.audit_logs.slice(0, 40).map((l) => '<div style="padding:6px 0;border-bottom:1px solid #f4f2ee;font-size:12px"><div class="font-mono" style="font-size:11px;color:var(--ink-subtle)">' + esc(l.action) + ' · ' + esc(l.target) + ' (' + esc(l.staff_name) + ')</div><div>' + esc(l.details) + '</div></div>').join('') +
+        '</div></div>' +
+      '</div>' : '<div class="panel-card"><strong style="font-size:14px">Audit Log</strong><div style="max-height:220px;overflow-y:auto;margin-top:8px">' +
         db.audit_logs.slice(0, 40).map((l) => '<div style="padding:6px 0;border-bottom:1px solid #f4f2ee;font-size:12px"><div class="font-mono" style="font-size:11px;color:var(--ink-subtle)">' + esc(l.action) + ' · ' + esc(l.target) + ' (' + esc(l.staff_name) + ')</div><div>' + esc(l.details) + '</div></div>').join('') +
-      '</div></div>';
+      '</div></div>');
     }
 
     return '<div class="admin-shell">' +
@@ -1461,7 +1475,7 @@
         const pw = document.getElementById('acc-pw').value;
         const hash = await hashPw(pw);
         if (ui.accountTab === 'login') {
-          const found = db.users.find((u) => u.email === email && u.password_hash === hash);
+          const found = db.users.find((u) => u.email === email && u.password_hash === hash && u.status === 'active');
           if (!found) { ui.accountError = 'Invalid email or password.'; render(); return; }
           ui.currentUserId = found.id;
           if (found.role !== 'customer') { ui.accountOpen = false; ui.view = 'admin'; }
@@ -1504,7 +1518,7 @@
           addAudit('CLAIM_ADMIN', email, 'Initialized Store Admin');
           saveStore();
         } else {
-          const found = db.users.find((u) => u.email === email && u.password_hash === hash && u.role !== 'customer');
+          const found = db.users.find((u) => u.email === email && u.password_hash === hash && u.role !== 'customer' && u.status === 'active');
           if (!found) { ui.adminAuthError = 'Invalid staff credentials.'; render(); return; }
           ui.currentUserId = found.id;
         }
@@ -1629,6 +1643,26 @@
         addAudit('UPDATE_SETTINGS', 'Store Settings', 'Updated CMS and shipping');
         saveStore();
         showToast('Settings saved.');
+      });
+    }
+
+    const staffForm = document.getElementById('add-staff-form');
+    if (staffForm) {
+      staffForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('st-name').value.trim();
+        const email = document.getElementById('st-email').value.trim().toLowerCase();
+        const pw = document.getElementById('st-pw').value;
+        const role = document.getElementById('st-role').value;
+        if (db.users.some((x) => x.email === email)) {
+          showToast('Email is already registered.');
+          return;
+        }
+        const hash = await hashPw(pw);
+        db.users.push({ id: nextId(), name, email, phone: '', password_hash: hash, role, status: 'active' });
+        addAudit('CREATE_STAFF', email, 'Role: ' + role);
+        saveStore();
+        showToast('Added ' + role + ' account for ' + name);
       });
     }
   }
@@ -1864,6 +1898,25 @@
     else if (act === 'ret-status') {
       const ret = db.returns.find((x) => x.id === Number(btn.dataset.id));
       if (ret) { ret.status = btn.dataset.st; saveStore(); showToast('Return updated.'); }
+    }
+    else if (act === 'toggle-staff') {
+      const target = db.users.find((x) => x.id === Number(btn.dataset.id));
+      if (target && target.id !== currentUser()?.id) {
+        target.status = target.status === 'active' ? 'inactive' : 'active';
+        addAudit('UPDATE_STAFF', target.email, 'Status: ' + target.status);
+        saveStore();
+        showToast('Staff account ' + target.status);
+      }
+    }
+    else if (act === 'del-staff') {
+      const tid = Number(btn.dataset.id);
+      if (tid !== currentUser()?.id) {
+        const target = db.users.find((x) => x.id === tid);
+        db.users = db.users.filter((x) => x.id !== tid);
+        if (target) addAudit('DELETE_STAFF', target.email, 'Removed staff account');
+        saveStore();
+        showToast('Staff account removed.');
+      }
     }
     else if (act === 'reset-demo') {
       localStorage.removeItem(STORAGE_KEY);
